@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - InfinitySpin NZ | Social Casino Games</title>
+    <meta name="description" content="Browse our collection of social casino games. Classic, Neon, Sci-Fi, and Chill categories. All games are free to play with virtual coins.">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="author" content="InfinitySpin NZ">
+    <meta name="language" content="English">
+    <meta name="geo.region" content="NZ">
+    <meta name="geo.country" content="New Zealand">
+    <link rel="canonical" href="https://infinityspin.co.nz/games.html">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: rgba(25, 25, 35, 0.85);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c8;
+            --accent-cyan: #00f0ff;
+            --accent-blue: #0066ff;
+            --accent-purple: #9966ff;
+            --border-color: rgba(0, 240, 255, 0.2);
+            --shadow-glow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .infinite-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0f 0%, #151520 50%, #1a1a2e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+            min-width: 0;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            max-width: 200px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .nav-item.active {
+            color: var(--accent-cyan);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            width: 100%;
+        }
+        
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .games-section {
+            margin-top: 80px;
+            padding: 4rem 5%;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+        
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(153, 102, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 1;
+        }
+        
+        .game-card:hover::before {
+            opacity: 1;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--accent-cyan);
+        }
+        
+        .game-thumb {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-thumb::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 30px,
+                rgba(255, 255, 255, 0.1) 30px,
+                rgba(255, 255, 255, 0.1) 60px
+            );
+            animation: slidePattern 3s linear infinite;
+        }
+        
+        @keyframes slidePattern {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .game-info {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .game-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .game-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .play-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .game-container {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid #ffd700;
+        }
+
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .game-iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            border-radius: 15px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 215, 0, 0.3);
+            border-top: 5px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .footer-nz-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nz-link-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nz-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.4);
+            border-color: var(--accent-cyan);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 3%;
+            }
+            
+            .logo img {
+                max-width: 180px;
+                height: 40px;
+            }
+            
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filters {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infinite-bg"></div>
+    
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="İnfinitySpin Logo">
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMenu(event)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item active">Games</a></li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="tournaments.html" class="nav-item">Tournaments</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+    
+    <section class="games-section">
+        <h1 class="page-title">Social Casino Games Collection</h1>
+        <p class="page-subtitle">Choose from our collection of entertaining slot games. All games use virtual coins only.</p>
+        
+        <div class="game-container">
+            <div class="game-wrapper">
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="loading-spinner"></div>
+                    <div class="loading-text">Loading Olympus Wins...</div>
+                </div>
+                <iframe 
+                    id="gameFrame"
+                    class="game-iframe"
+                    src="https://asccw.playngonetwork.com/casino/ContainerLauncher?pid=2&gid=tomeofinsanity&lang=en_GB&practice=1&channel=desktop&demo=2"
+                    allow="fullscreen"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        
+        <div class="category-filters">
+            <button class="filter-btn active" onclick="filterGames('all', event)">All Games</button>
+            <button class="filter-btn" onclick="filterGames('classic', event)">Classic</button>
+            <button class="filter-btn" onclick="filterGames('neon', event)">Neon</button>
+            <button class="filter-btn" onclick="filterGames('scifi', event)">Sci-Fi</button>
+            <button class="filter-btn" onclick="filterGames('chill', event)">Chill</button>
+        </div>
+        
+        <div class="games-grid" id="gamesGrid">
+            <a href="game-details.html" class="game-card" data-category="classic">
+                <div class="game-thumb">🎰</div>
+                <div class="game-info">
+                    <h3 class="game-title">Classic Fortune</h3>
+                    <p class="game-meta">Classic • 5 Reels • 25 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="neon">
+                <div class="game-thumb">⚡</div>
+                <div class="game-info">
+                    <h3 class="game-title">Neon Nights</h3>
+                    <p class="game-meta">Neon • 3 Reels • 5 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="scifi">
+                <div class="game-thumb">🌌</div>
+                <div class="game-info">
+                    <h3 class="game-title">Cosmic Explorer</h3>
+                    <p class="game-meta">Sci-Fi • 5 Reels • 30 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="chill">
+                <div class="game-thumb">❄️</div>
+                <div class="game-info">
+                    <h3 class="game-title">Ice Realm</h3>
+                    <p class="game-meta">Chill • 3 Reels • 9 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="classic">
+                <div class="game-thumb">🍒</div>
+                <div class="game-info">
+                    <h3 class="game-title">Fruit Basket</h3>
+                    <p class="game-meta">Classic • 3 Reels • 1 Payline</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="neon">
+                <div class="game-thumb">💎</div>
+                <div class="game-info">
+                    <h3 class="game-title">Diamond Rush</h3>
+                    <p class="game-meta">Neon • 5 Reels • 20 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="scifi">
+                <div class="game-thumb">🚀</div>
+                <div class="game-info">
+                    <h3 class="game-title">Galaxy Quest</h3>
+                    <p class="game-meta">Sci-Fi • 5 Reels • 50 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="chill">
+                <div class="game-thumb">🌸</div>
+                <div class="game-info">
+                    <h3 class="game-title">Zen Garden</h3>
+                    <p class="game-meta">Chill • 3 Reels • 5 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="classic">
+                <div class="game-thumb">🎲</div>
+                <div class="game-info">
+                    <h3 class="game-title">Lucky Sevens</h3>
+                    <p class="game-meta">Classic • 3 Reels • 3 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="neon">
+                <div class="game-thumb">🔮</div>
+                <div class="game-info">
+                    <h3 class="game-title">Crystal Power</h3>
+                    <p class="game-meta">Neon • 5 Reels • 25 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="scifi">
+                <div class="game-thumb">👽</div>
+                <div class="game-info">
+                    <h3 class="game-title">Alien Invasion</h3>
+                    <p class="game-meta">Sci-Fi • 5 Reels • 40 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card" data-category="chill">
+                <div class="game-thumb">🌊</div>
+                <div class="game-info">
+                    <h3 class="game-title">Ocean Breeze</h3>
+                    <p class="game-meta">Chill • 3 Reels • 7 Paylines</p>
+                    <span class="play-badge">Play Now</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>InfinitySpin</h4>
+                <p>New Zealand's premier social casino games experience. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="tournaments.html">Tournaments</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="community-guidelines.html">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-nz-links">
+            <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" class="nz-link-btn">NZ Ministry of Health</a>
+            <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Responsible Gambling</a>
+            <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Gambling Helpline NZ</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 InfinitySpin NZ. All rights reserved. | Social Casino Games Platform - Entertainment Only | 18+ Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMenu(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            navLinks.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        }
+        
+        function filterGames(category, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const games = document.querySelectorAll('.game-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            games.forEach(game => {
+                if (category === 'all' || game.dataset.category === category) {
+                    game.style.display = 'block';
+                    setTimeout(() => {
+                        game.style.opacity = '1';
+                        game.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    game.style.opacity = '0';
+                    game.style.transform = 'scale(0.8)';
+                    setTimeout(() => {
+                        game.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.navbar');
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            if (navLinks && !nav.contains(event.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                if (burgerMenu) burgerMenu.classList.remove('active');
+            }
+        });
+        
+        // Close menu when clicking on nav links
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks) navLinks.classList.remove('active');
+                    if (burgerMenu) burgerMenu.classList.remove('active');
+                }
+            });
+        });
+        
+        // Handle iframe loading
+        let gameLoaded = false;
+        document.getElementById('gameFrame').addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                gameLoaded = true;
+            }, 2000); // Show loading for 2 seconds minimum
+        });
+        
+        // Refresh game function
+        function refreshGame() {
+            const gameFrame = document.getElementById('gameFrame');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            loadingOverlay.style.display = 'flex';
+            gameLoaded = false;
+            
+            // Reload iframe
+            gameFrame.src = gameFrame.src;
+        }
+        
+        // Add error handling for iframe
+        window.addEventListener('message', function(event) {
+            // Handle messages from iframe if needed
+            if (event.data && event.data.type === 'gameError') {
+                console.log('Game error:', event.data.message);
+                document.getElementById('loadingOverlay').innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                        <div style="color: #dc3545; font-size: 1.2rem; margin-bottom: 1rem;">Game Loading Error</div>
+                        <button onclick="refreshGame()" style="background: #ffd700; color: #000; border: none; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-weight: bold;">Try Again</button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
+

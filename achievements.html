@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - InfinitySpin NZ | Unlock Badges & Rewards</title>
+    <meta name="description" content="Unlock achievements and earn badges on InfinitySpin NZ. Complete challenges and progress through achievement tiers. All rewards are virtual.">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="author" content="InfinitySpin NZ">
+    <meta name="language" content="English">
+    <meta name="geo.region" content="NZ">
+    <meta name="geo.country" content="New Zealand">
+    <link rel="canonical" href="https://infinityspin.co.nz/achievements.html">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: rgba(25, 25, 35, 0.85);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c8;
+            --accent-cyan: #00f0ff;
+            --accent-blue: #0066ff;
+            --accent-purple: #9966ff;
+            --border-color: rgba(0, 240, 255, 0.2);
+            --shadow-glow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .infinite-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0f 0%, #151520 50%, #1a1a2e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+            min-width: 0;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            max-width: 200px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: width 0.3s;
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        .nav-links.active {
+            display: flex;
+        }
+        
+        .achievements-section {
+            margin-top: 80px;
+            padding: 4rem 5%;
+        }
+        
+        .page-title {
+            text-align: center;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .achievement-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .achievement-card.unlocked {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .achievement-card.unlocked::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+            animation: unlockGlow 3s infinite;
+        }
+        
+        @keyframes unlockGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .achievement-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+        
+        .achievement-card.unlocked .achievement-icon {
+            filter: grayscale(0%);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .achievement-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-cyan);
+        }
+        
+        .achievement-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .achievement-progress {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            height: 8px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        
+        .progress-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .footer-nz-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nz-link-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nz-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.4);
+            border-color: var(--accent-cyan);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 3%;
+            }
+            
+            .logo img {
+                max-width: 180px;
+                height: 40px;
+            }
+            
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infinite-bg"></div>
+    
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="İnfinitySpin Logo">
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMenu(event)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item">Games</a></li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="tournaments.html" class="nav-item">Tournaments</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+    
+    <section class="achievements-section">
+        <h1 class="page-title">Achievements</h1>
+        <p class="page-subtitle">Complete challenges and unlock badges. All achievements reward virtual coins only.</p>
+        
+        <div class="achievements-grid">
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">🎯</div>
+                <h3 class="achievement-name">First Spin</h3>
+                <p class="achievement-desc">Complete your first game spin</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 100%;"></div>
+                </div>
+                <p class="progress-text">Unlocked</p>
+            </div>
+            
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">🔥</div>
+                <h3 class="achievement-name">Hot Streak</h3>
+                <p class="achievement-desc">Win 10 games in a row</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 100%;"></div>
+                </div>
+                <p class="progress-text">Unlocked</p>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-icon">💎</div>
+                <h3 class="achievement-name">Diamond Collector</h3>
+                <p class="achievement-desc">Collect 1,000,000 virtual coins</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 65%;"></div>
+                </div>
+                <p class="progress-text">650,000 / 1,000,000</p>
+            </div>
+            
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">⭐</div>
+                <h3 class="achievement-name">Daily Player</h3>
+                <p class="achievement-desc">Play for 7 consecutive days</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 100%;"></div>
+                </div>
+                <p class="progress-text">Unlocked</p>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-icon">🏆</div>
+                <h3 class="achievement-name">Tournament Champion</h3>
+                <p class="achievement-desc">Win a tournament</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 0%;"></div>
+                </div>
+                <p class="progress-text">0 / 1</p>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-icon">🎰</div>
+                <h3 class="achievement-name">Slot Master</h3>
+                <p class="achievement-desc">Play 1,000 slot games</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 42%;"></div>
+                </div>
+                <p class="progress-text">420 / 1,000</p>
+            </div>
+            
+            <div class="achievement-card unlocked">
+                <div class="achievement-icon">🎁</div>
+                <h3 class="achievement-name">Lucky Spin</h3>
+                <p class="achievement-desc">Win the daily spin jackpot</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 100%;"></div>
+                </div>
+                <p class="progress-text">Unlocked</p>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-icon">👑</div>
+                <h3 class="achievement-name">Royal Player</h3>
+                <p class="achievement-desc">Reach Diamond loyalty level</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 51%;"></div>
+                </div>
+                <p class="progress-text">51% Complete</p>
+            </div>
+            
+            <div class="achievement-card">
+                <div class="achievement-icon">🌟</div>
+                <h3 class="achievement-name">Social Star</h3>
+                <p class="achievement-desc">Reach top 100 on leaderboard</p>
+                <div class="achievement-progress">
+                    <div class="progress-bar" style="width: 78%;"></div>
+                </div>
+                <p class="progress-text">Rank #122</p>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>InfinitySpin</h4>
+                <p>New Zealand's premier social casino games experience. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="tournaments.html">Tournaments</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="community-guidelines.html">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-nz-links">
+            <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" class="nz-link-btn">NZ Ministry of Health</a>
+            <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Responsible Gambling</a>
+            <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Gambling Helpline NZ</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 InfinitySpin NZ. All rights reserved. | Social Casino Games Platform - Entertainment Only | 18+ Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        function toggleMenu(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            navLinks.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.navbar');
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            if (navLinks && !nav.contains(event.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                if (burgerMenu) burgerMenu.classList.remove('active');
+            }
+        });
+        
+        // Close menu when clicking on nav links
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks) navLinks.classList.remove('active');
+                    if (burgerMenu) burgerMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

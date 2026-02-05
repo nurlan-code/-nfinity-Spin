@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinitySpin NZ - Social Casino Games Experience | Play for Fun</title>
+    <meta name="description" content="InfinitySpin NZ - New Zealand's premier social casino games platform. Entertainment purposes only. No real money gambling. 18+ only.">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="author" content="InfinitySpin NZ">
+    <meta name="language" content="English">
+    <meta name="geo.region" content="NZ">
+    <meta name="geo.country" content="New Zealand">
+    <link rel="canonical" href="https://infinityspin.co.nz/">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #151520;
+            --bg-card: rgba(25, 25, 35, 0.85);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c8;
+            --accent-cyan: #00f0ff;
+            --accent-blue: #0066ff;
+            --accent-purple: #9966ff;
+            --accent-ice: #e0f2ff;
+            --border-color: rgba(0, 240, 255, 0.2);
+            --shadow-glow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Infinite Background Animation */
+        .infinite-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0f 0%, #151520 50%, #1a1a2e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .infinite-bg::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 240, 255, 0.03) 2px,
+                rgba(0, 240, 255, 0.03) 4px
+            );
+            animation: moveLines 20s linear infinite;
+        }
+        
+        @keyframes moveLines {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            flex-shrink: 0;
+            min-width: 0;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            max-width: 200px;
+            display: block;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+        }
+        
+        .nav-item:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            transition: width 0.3s;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .nav-item:hover::after {
+            width: 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        
+        .burger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+        }
+        
+        .burger-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rotating-symbols {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .symbol {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.2;
+            animation: rotateSymbol 20s linear infinite;
+        }
+        
+        .symbol:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .symbol:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .symbol:nth-child(3) { bottom: 15%; left: 20%; animation-delay: 4s; }
+        .symbol:nth-child(4) { bottom: 25%; right: 10%; animation-delay: 6s; }
+        .symbol:nth-child(5) { top: 50%; left: 5%; animation-delay: 8s; }
+        .symbol:nth-child(6) { top: 60%; right: 5%; animation-delay: 10s; }
+        
+        @keyframes rotateSymbol {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientText 3s ease infinite;
+            background-size: 200% 200%;
+        }
+        
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.5);
+        }
+        
+        /* Featured Games */
+        .featured-games {
+            padding: 5rem 5%;
+            background: var(--bg-secondary);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 3rem;
+            color: var(--accent-cyan);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .games-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(153, 102, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .game-card:hover::before {
+            opacity: 1;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-glow);
+            border-color: var(--accent-cyan);
+        }
+        
+        .game-thumb {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-thumb::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 30px,
+                rgba(255, 255, 255, 0.1) 30px,
+                rgba(255, 255, 255, 0.1) 60px
+            );
+            animation: slidePattern 3s linear infinite;
+        }
+        
+        @keyframes slidePattern {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .game-info {
+            padding: 1.5rem;
+        }
+        
+        .game-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .game-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsible Play Banner */
+        .responsible-banner {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(153, 102, 255, 0.15));
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--accent-cyan);
+            border-bottom: 2px solid var(--accent-cyan);
+            margin: 4rem 0;
+        }
+        
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .responsible-banner h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+        }
+        
+        .responsible-banner p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 5%;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+        
+        .footer-col h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .footer-nz-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nz-link-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nz-link-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.4);
+            border-color: var(--accent-cyan);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .age-icon {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--bg-primary);
+        }
+        
+        .modal h2 {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+        
+        .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        .modal-body p {
+            margin-bottom: 1rem;
+        }
+        
+        .modal-body a {
+            color: var(--accent-cyan);
+            text-decoration: underline;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 200px;
+        }
+        
+        .modal-btn-accept {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: var(--bg-primary);
+        }
+        
+        .modal-btn-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.4);
+        }
+        
+        .modal-btn-decline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--text-secondary);
+        }
+        
+        .modal-btn-decline:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 3%;
+            }
+            
+            .logo img {
+                max-width: 180px;
+                height: 40px;
+            }
+            
+            .burger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 15, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-item {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .hero {
+                padding: 4rem 5%;
+            }
+            
+            .games-carousel {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal {
+                padding: 1.5rem;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .modal-btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infinite-bg"></div>
+    
+    <!-- Age Verification Modal -->
+    <div class="modal-overlay" id="ageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="age-icon">18+</div>
+                <h2>Age Verification</h2>
+            </div>
+            <div class="modal-body">
+                <p>You must be 18 years or older to access this Social Casino Games platform. This platform is for entertainment purposes only. Virtual coins only.</p>
+                <p style="font-size: 1.1rem; font-weight: bold; margin-top: 1rem;">Are you 18 years or older?</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-accept" onclick="acceptAge()">Yes, I am 18+</button>
+                <button class="modal-btn modal-btn-decline" onclick="declineAge()">No, I am under 18</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cookie Policy Modal -->
+    <div class="modal-overlay" id="cookieModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-icon">🍪</div>
+                <h2><span style="color: var(--accent-cyan);">Cookie</span> Policy</h2>
+            </div>
+            <div class="modal-body">
+                <p>We use cookies to enhance your experience, analyze site usage, and assist in our marketing efforts. By clicking 'Accept', you consent to our use of cookies.</p>
+                <p>You can learn more about our cookie policy in our <a href="privacy.html">Privacy Policy</a>.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-accept" onclick="acceptCookies()">Accept</button>
+                <button class="modal-btn modal-btn-decline" onclick="declineCookies()">Decline</button>
+            </div>
+        </div>
+    </div>
+    
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/logo.svg" alt="İnfinitySpin Logo">
+        </a>
+        <div class="burger-menu" id="burgerMenu" onclick="toggleMenu(event)">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="games.html" class="nav-item">Games</a></li>
+            <li><a href="rewards.html" class="nav-item">Rewards</a></li>
+            <li><a href="tournaments.html" class="nav-item">Tournaments</a></li>
+            <li><a href="support.html" class="nav-item">Support</a></li>
+        </ul>
+    </nav>
+    
+    <section class="hero">
+        <div class="rotating-symbols">
+            <div class="symbol">🎰</div>
+            <div class="symbol">⭐</div>
+            <div class="symbol">🪙</div>
+            <div class="symbol">💎</div>
+            <div class="symbol">🎲</div>
+            <div class="symbol">🔮</div>
+        </div>
+        <h1>Play for Fun – NZ Social Casino Games</h1>
+        <p>Experience New Zealand's premier social casino games platform. Enjoy infinite entertainment with virtual coins, no real money involved. Designed for fun, built for community.</p>
+        <a href="games.html" class="cta-button">Start Playing Social Casino Games Now</a>
+        
+        <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap;">
+            <div style="text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" style="margin-bottom: 0.5rem;">
+                    <circle cx="12" cy="12" r="10" fill="#00f0ff" opacity="0.3"/>
+                    <circle cx="12" cy="12" r="8" fill="#9966ff" opacity="0.5"/>
+                    <circle cx="12" cy="12" r="6" fill="#0066ff"/>
+                    <text x="12" y="16" font-size="8" fill="#fff" text-anchor="middle" font-weight="bold">$</text>
+                </svg>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Virtual Coins</p>
+            </div>
+            <div style="text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" style="margin-bottom: 0.5rem;">
+                    <path fill="#ffd700" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H8v2h8v-2h-3v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                </svg>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Tournaments</p>
+            </div>
+            <div style="text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" style="margin-bottom: 0.5rem;">
+                    <path fill="#00f0ff" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Rewards</p>
+            </div>
+            <div style="text-align: center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" style="margin-bottom: 0.5rem;">
+                    <path fill="#9966ff" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Achievements</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="featured-games">
+        <h2 class="section-title">Featured Games</h2>
+        <div class="games-carousel">
+            <a href="game-details.html" class="game-card">
+                <div class="game-thumb">🎰</div>
+                <div class="game-info">
+                    <h3 class="game-title">Neon Classic</h3>
+                    <p class="game-meta">Classic • 5 Reels</p>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card">
+                <div class="game-thumb">🌌</div>
+                <div class="game-info">
+                    <h3 class="game-title">Cosmic Spin</h3>
+                    <p class="game-meta">Sci-Fi • 3 Reels</p>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card">
+                <div class="game-thumb">❄️</div>
+                <div class="game-info">
+                    <h3 class="game-title">Ice Realm</h3>
+                    <p class="game-meta">Chill • 5 Reels</p>
+                </div>
+            </a>
+            <a href="game-details.html" class="game-card">
+                <div class="game-thumb">⚡</div>
+                <div class="game-info">
+                    <h3 class="game-title">Electric Dreams</h3>
+                    <p class="game-meta">Neon • 3 Reels</p>
+                </div>
+            </a>
+        </div>
+    </section>
+    
+    <div class="responsible-banner">
+        <span class="age-badge">18+ Only</span>
+        <h3>Play Responsibly</h3>
+        <p>InfinitySpin is a social casino games platform for entertainment purposes only. No real money gambling. No prizes with monetary value. Intended for users 18+ in New Zealand. All games operate with virtual coins and comply with New Zealand Responsible Play guidelines.</p>
+        <a href="responsible-play.html" style="color: var(--accent-cyan); text-decoration: underline; margin-top: 1rem; display: inline-block;">Learn More About Responsible Gaming</a>
+    </div>
+    
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>InfinitySpin</h4>
+                <p>New Zealand's premier social casino games experience. Entertainment for everyone, gambling for no one.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                    <li><a href="tournaments.html">Tournaments</a></li>
+                    <li><a href="leaderboard.html">Leaderboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="community-guidelines.html">Community Guidelines</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="responsible-play.html">Responsible Play</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-nz-links">
+            <a href="https://www.health.govt.nz/regulation-legislation/mental-health-and-addiction/gambling-act" target="_blank" rel="noopener noreferrer" class="nz-link-btn">NZ Ministry of Health</a>
+            <a href="https://responsiblegambling.org/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Responsible Gambling</a>
+            <a href="https://gamblinghelpline.co.nz/" target="_blank" rel="noopener noreferrer" class="nz-link-btn">Gambling Helpline NZ</a>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 InfinitySpin NZ. All rights reserved. | Social Casino Games Platform - Entertainment Only | 18+ Only</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Check if modals have been shown before
+        function checkModals() {
+            const ageVerified = localStorage.getItem('ageVerified');
+            const cookiesAccepted = localStorage.getItem('cookiesAccepted');
+            
+            if (!ageVerified) {
+                setTimeout(() => {
+                    document.getElementById('ageModal').classList.add('active');
+                }, 500);
+            } else if (!cookiesAccepted) {
+                setTimeout(() => {
+                    document.getElementById('cookieModal').classList.add('active');
+                }, 500);
+            }
+        }
+        
+        function acceptAge() {
+            localStorage.setItem('ageVerified', 'true');
+            document.getElementById('ageModal').classList.remove('active');
+            setTimeout(() => {
+                checkModals();
+            }, 300);
+        }
+        
+        function declineAge() {
+            alert('You must be 18 years or older to access this platform. This is a social casino games platform for entertainment purposes only.');
+            // Don't redirect - just show message and keep user on page
+        }
+        
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookieModal').classList.remove('active');
+        }
+        
+        function declineCookies() {
+            localStorage.setItem('cookiesAccepted', 'declined');
+            document.getElementById('cookieModal').classList.remove('active');
+        }
+        
+        // Initialize modals on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkModals();
+        });
+        
+        function toggleMenu(event) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            navLinks.classList.toggle('active');
+            burgerMenu.classList.toggle('active');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('.navbar');
+            const navLinks = document.getElementById('navLinks');
+            const burgerMenu = document.getElementById('burgerMenu');
+            if (navLinks && !nav.contains(event.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                if (burgerMenu) burgerMenu.classList.remove('active');
+            }
+        });
+        
+        // Close menu when clicking on nav links
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    const navLinks = document.getElementById('navLinks');
+                    const burgerMenu = document.getElementById('burgerMenu');
+                    if (navLinks) navLinks.classList.remove('active');
+                    if (burgerMenu) burgerMenu.classList.remove('active');
+                }
+            });
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
